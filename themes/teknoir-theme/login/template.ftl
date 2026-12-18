@@ -45,7 +45,7 @@
             <meta name="${meta?split('==')[0]}" content="${meta?split('==')[1]}"/>
         </#list>
     </#if>
-    <title><#if tnTitles[tnPage]??>${msg(tnTitles[tnPage])} ${msg("tnTitleSuffix")}<#else>${msg("loginTitle",(realm.displayName!''))}</#if></title>
+    <title><#if tnTitles[tnPage]??>${msg(tnTitles[tnPage])} ${msg("tnTitleSuffix")}<#else>${title!msg("loginTitle",(realm.displayName!''))}</#if></title>
     <#if themeResources?? && themeResources.favicons?has_content>
         <@themeResourceTags.renderFavicons themeResources.favicons url.resourcesPath />
     <#else>
