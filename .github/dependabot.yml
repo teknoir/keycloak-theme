@@ -22,3 +22,20 @@ updates:
         update-types:
           - "version-update:semver-major"
       - dependency-name: "teknoir/ci-workflows*"
+
+  # The Keycloak base image (FROM in the Dockerfile). Security fixes land only on the newest
+  # Keycloak minor, so minors are not ignored. Every bump needs the checklist in the Dockerfile
+  # (shown in the Dependabot diff) before it lands.
+  - package-ecosystem: "docker"
+    directories:
+      - "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:25"
+      timezone: "Etc/UTC"
+    open-pull-requests-limit: 2
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"

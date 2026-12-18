@@ -5,14 +5,14 @@ set -euo pipefail
 BRANCH_NAME=${BRANCH_NAME:-"local"}
 SHORT_SHA=${SHORT_SHA:-$(date +%Y%m%d-%H%M%S)}
 IMAGE=${IMAGE:-"ghcr.io/teknoir/keycloak-themed"}
-KEYCLOAK_VERSION=${KEYCLOAK_VERSION:-"26.5.3"}
+# The Keycloak base version is the FROM line of the Dockerfile.
+BASE=$(sed -n 's/^FROM //p' Dockerfile)
 PLATFORM=${PLATFORM:-"linux/amd64"}
 PUSH=${PUSH:-"true"}
 
 # Build arguments
 BUILD_ARGS=(
   "--platform=${PLATFORM}"
-  "--build-arg" "KEYCLOAK_VERSION=${KEYCLOAK_VERSION}"
   "--tag" "${IMAGE}:${BRANCH_NAME}-${SHORT_SHA}"
 )
 
@@ -25,7 +25,7 @@ fi
 
 # Build the image
 echo "Building Keycloak themed image..."
-echo "  Base: quay.io/keycloak/keycloak:${KEYCLOAK_VERSION}"
+echo "  Base: ${BASE}"
 echo "  Tag: ${IMAGE}:${BRANCH_NAME}-${SHORT_SHA}"
 echo "  Platform: ${PLATFORM}"
 echo "  Push: ${PUSH}"

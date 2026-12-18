@@ -39,9 +39,6 @@ The included build script supports configurable options:
 # Build and push to default registry
 ./scripts/build.sh
 
-# Build with custom Keycloak version
-KEYCLOAK_VERSION=27.0.0 ./scripts/build.sh
-
 # Build locally without pushing
 PUSH=false ./scripts/build.sh
 
@@ -55,14 +52,8 @@ SHORT_SHA=v1.0.0 \
 ### Manual build
 
 ```bash
-# Build with default Keycloak version (26.5.3)
+# The Keycloak base version is the FROM line of the Dockerfile (bumped by Dependabot)
 docker build -t <REGISTRY>/keycloak-themed:latest .
-
-# Build with custom Keycloak version
-docker build \
-  --build-arg KEYCLOAK_VERSION=27.0.0 \
-  -t <REGISTRY>/keycloak-themed:27.0.0 \
-  .
 
 # Push to registry
 docker push <REGISTRY>/keycloak-themed:latest
@@ -79,7 +70,7 @@ edits to `template.ftl`, the messages and the CSS show up on reload:
 docker run --rm -p 8080:8080 \
   -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
   -v "$PWD/themes/teknoir-theme:/opt/keycloak/themes/teknoir-theme:ro" \
-  quay.io/keycloak/keycloak:26.5.3 \
+  quay.io/keycloak/keycloak:26.8.3 \
   start-dev --spi-theme--cache-themes=false --spi-theme--cache-templates=false --spi-theme--static-max-age=-1
 ```
 
@@ -349,7 +340,6 @@ The `scripts/build.sh` supports these environment variables:
 
 | Variable | Default | Description |
 |---|---|---|
-| `KEYCLOAK_VERSION` | `26.5.3` | Base Keycloak version to use |
 | `IMAGE` | `us-docker.pkg.dev/teknoir/gcr.io/keycloak-themed` | Image name |
 | `BRANCH_NAME` | `local` | Branch/environment name for tagging |
 | `SHORT_SHA` | Current timestamp | Short SHA or version for tagging |
