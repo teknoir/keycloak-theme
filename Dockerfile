@@ -12,6 +12,6 @@
 #      charts/auth/values.yaml, keycloakConfig.image.tag).
 #   4. pg_dump the keycloak database on staging first: Keycloak cannot downgrade a migrated
 #      database, so a revert alone is no rollback.
-FROM quay.io/keycloak/keycloak:26.8.3
+FROM quay.io/keycloak/keycloak:26.8.4-2
 
 COPY themes/teknoir-theme /opt/keycloak/themes/teknoir-theme
